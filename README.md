@@ -57,19 +57,19 @@ Install the plugin directly from GitHub into your global OpenCode configuration:
 opencode plugin add andyzasl/opencode-copilot
 ```
 
-### Option 2 — Global Config (`opencode.json`)
+### Option 2 — Terminal Config (`cli.json`)
 
-Add the repository specifier to your `~/.config/opencode/opencode.json`:
+This is a TUI-only plugin: it ships only a `./tui` entrypoint. Register it in the terminal configuration `~/.config/opencode/cli.json`, not in `opencode.json` (server plugins):
 
 ```json
 {
-  "plugin": [
+  "plugins": [
     "andyzasl/opencode-copilot"
   ]
 }
 ```
 
-### Option 3 — Local or Manual Configuration (`tui.json`)
+### Option 3 — Local Checkout
 
 If you cloned this repository locally:
 
@@ -79,11 +79,11 @@ cd opencode-copilot
 npm install
 ```
 
-Reference the source directly in `~/.config/opencode/tui.json` (or `.opencode/tui.json` for project-local):
+Reference the checkout directory in `~/.config/opencode/cli.json`:
 
 ```json
 {
-  "plugin": ["/path/to/opencode-copilot/src/tui.tsx"]
+  "plugins": ["/path/to/opencode-copilot"]
 }
 ```
 

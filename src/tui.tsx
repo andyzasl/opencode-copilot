@@ -117,6 +117,10 @@ function creditsLabel(spent: number, unit: Usage["unit"]): string {
 export default Plugin.define({
   id: "opencode-copilot",
   setup(context) {
+    // Guard against being loaded as a server plugin (e.g. listed in opencode.json),
+    // where the TUI-only context APIs do not exist.
+    if (!context.data || !context.ui) return () => {}
+
     /**
      * Balance seen when each session was first displayed. The API exposes only
      * the account-wide balance, so a chat's cost is baseline minus current.
